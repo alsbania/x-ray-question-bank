@@ -1,0 +1,15 @@
+{
+  "name": "x-ray-question-bank",
+  "version": "1.0.0",
+  "private": true,
+  "description": "X线成像技术及设备 · 151 道课程原题刷题网页，含逐项解析与错题本",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test tests/engine.test.cjs tests/content.test.cjs tests/handbook.test.cjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

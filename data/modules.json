@@ -1,0 +1,44 @@
+[
+  {
+    "id": "01",
+    "kicker": "FOUNDATIONS",
+    "short": "概论基础",
+    "blurb": "从伦琴与第一张X线图像出发，搭好放射物理、设备分类与防护的概念地基。"
+  },
+  {
+    "id": "02",
+    "kicker": "SOURCE & TUBE",
+    "short": "源组件与球管",
+    "blurb": "把结构、材料与功能一一对应，理解焦点、特性曲线与热负荷为何互相牵制。"
+  },
+  {
+    "id": "03",
+    "kicker": "LINE-FREQUENCY",
+    "short": "工频X线机",
+    "blurb": "从自耦变压器到高压整流、灯丝加热与容量保护，理顺工频机的完整工作链。"
+  },
+  {
+    "id": "04",
+    "kicker": "HIGH-FREQUENCY",
+    "short": "高频X线机",
+    "blurb": "抓住逆变、PWM/PFM 与闭环反馈，看清高频机相对工频机的根本变化。"
+  },
+  {
+    "id": "05",
+    "kicker": "IMAGE CHAIN",
+    "short": "图像系统",
+    "blurb": "沿屏片、影像增强器、CR 到 DR 的信号转换链，串起探测器与数字图像指标。"
+  },
+  {
+    "id": "06",
+    "kicker": "SYSTEMS",
+    "short": "整机系统",
+    "blurb": "认识机架、滤线栅、AEC 与胃肠点片装置，理解机械和控制如何服务成像。"
+  },
+  {
+    "id": "07",
+    "kicker": "MAMMOGRAPHY",
+    "short": "乳腺摄影",
+    "blurb": "从低能软X线、压迫、AEC 到高分辨探测器，理解乳腺摄影为何需要专门设计。"
+  }
+]

@@ -1,0 +1,15 @@
+# Local helper files and source materials (not part of the public repository)
+_work/
+*.docx
+~$*
+*.log
+node_modules/
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
