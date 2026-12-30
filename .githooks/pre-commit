@@ -1,0 +1,73 @@
+#!/bin/sh
+# XR·151 commit guard.
+# Enable once per clone: git config core.hooksPath .githooks
+# - blocks original course documents, env files, keys and common token formats
+# - blocks text files over 20,000 bytes (~5,000 tokens)
+# - skips lockfiles, generated browser data, data/bank.json and binary/visual assets
+set -u
+
+limit=20000
+blocked=0
+files=$(git -c core.quotepath=false diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+old_ifs=$IFS
+IFS='
+'
+for file in $files; do
+  [ -n "$file" ] || continue
+  [ -f "$file" ] || continue
+
+  # 1) Original course material, env files, keys and obvious secrets by path.
+  case "$file" in
+    *.docx|*.doc|*.pdf|.env|.env.*|*.pem|*.key|*.p12|*.pfx|secrets/*|private/*)
+      printf '✗ 拒绝提交原始资料或敏感文件：%s\n' "$file" >&2
+      printf '  请保留在本地，并确认 .gitignore 已排除。\n' >&2
+      blocked=1
+      continue
+      ;;
+  esac
+
+  # 2) Lockfiles and binary/visual assets are not read as text; skip them.
+  case "$file" in
+    package-lock.json|pnpm-lock.yaml|yarn.lock|bun.lockb|bun.lock)
+      continue
+      ;;
+    *.woff|*.woff2|*.ttf|*.otf|*.jpg|*.jpeg|*.png|*.webp|*.gif|*.ico|*.bmp)
+      continue
+      ;;
+  esac
+
+  # 3) Scan likely-text files for secrets and oversized content.
+  case "$file" in
+    *.md|*.txt|*.js|*.mjs|*.cjs|*.ts|*.tsx|*.json|*.css|*.html|*.py|*.yml|*.yaml|*.sh|*.svg|*.toml|*.xml|*.csv) ;;
+    *) continue ;;
+  esac
+
+  if grep -IqE 'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]+PRIVATE KEY-----|xox[baprs]-[A-Za-z0-9-]{10,}' "$file"; then
+    printf '✗ 疑似令牌或私钥被暂存：%s\n' "$file" >&2
+    printf '  请删除该内容，或改为从环境变量读取。\n' >&2
+    blocked=1
+  fi
+
+  # 4) Generated data and the origin illustration are exempt from the size cap.
+  case "$file" in
+    assets/js/questions.js|assets/js/handbook.js|data/bank.json|assets/img/*)
+      continue
+      ;;
+  esac
+
+  size=$(wc -c < "$file" | tr -d ' ')
+  if [ "$size" -gt "$limit" ]; then
+    printf '✗ 文件过大：%s（%s 字节，约 %s token，超过 %s 字节）\n' "$file" "$size" "$((size / 4))" "$limit" >&2
+    printf '  请按功能拆成几个文件后再提交。\n' >&2
+    blocked=1
+  fi
+done
+IFS=$old_ifs
+
+if [ "$blocked" -ne 0 ]; then
+  printf '提交已被 .githooks/pre-commit 拦下；本次没有产生提交。\n' >&2
+  exit 1
+fi
+exit 0

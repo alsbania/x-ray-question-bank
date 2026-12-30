@@ -1,11 +1,19 @@
 # Local helper files and source materials (not part of the public repository)
 _work/
+*.doc
 *.docx
+*.pdf
 ~$*
 *.log
 node_modules/
 .env
 .env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+private/
 
 # OS / editor noise
 .DS_Store
