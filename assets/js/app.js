@@ -45,7 +45,6 @@
     'list': '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     'archive': '<rect x="3.5" y="4" width="17" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M9.5 13h5"/>',
     'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
-    'spark': '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/>',
     'star': '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/>'
   };
 
@@ -74,7 +73,6 @@
     sheetOpen: false,
     toastTimer: null,
     storageWarned: false,
-    initialised: false,
     pendingImport: null
   };
 
@@ -2076,5 +2074,4 @@
   updateStaticCounts();
   updateHeader();
   handleRoute(true);
-  state.initialised = true;
 })();

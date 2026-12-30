@@ -335,7 +335,6 @@
     normalizeLoadedProgress: normalizeLoadedProgress,
     recordAttempt: recordAttempt,
     removeFromWrongBook: removeFromWrongBook,
-    setWrongBookMembership: setWrongBookMembership,
     restoreToWrongBook: restoreToWrongBook,
     getWrongEntries: getWrongEntries,
     getStats: getStats,

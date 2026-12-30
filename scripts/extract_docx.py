@@ -192,10 +192,9 @@ def extract(source: Path) -> dict:
     if len(questions) != 151:
         errors.append(f"总题量 {len(questions)}，期望 151")
 
-    saw_modules = set(module_titles)
+    present_modules = {question["module"] for question in questions}
     for module in module_order:
-        quick_number = {q["module"] for q in questions}
-        if module not in quick_number:
+        if module not in present_modules:
             errors.append(f"模块 {module} 没有题目")
 
     if errors:

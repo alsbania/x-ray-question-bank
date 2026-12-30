@@ -8,15 +8,17 @@
  * Output : assets/js/questions.js + assets/js/handbook.js (committed, so GitHub Pages needs no build step)
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const { ERROR_TAGS: ALLOWED_TAGS } = require('../assets/js/engine.js');
 const EDITORIAL_DIR = path.join(ROOT, 'data', 'editorial');
 const OUT_FILE = path.join(ROOT, 'assets', 'js', 'questions.js');
 const HANDBOOK_INPUT = path.join(ROOT, 'data', 'handbook.json');
 const HANDBOOK_OUT = path.join(ROOT, 'assets', 'js', 'handbook.js');
-const ALLOWED_TAGS = ['概念混淆', '参数记忆', '结构辨析', '原理理解', '审题偏差', '应用场景'];
 const TYPES = ['single', 'multiple', 'judge'];
 const EXPECTED_COUNTS = { single: 60, multiple: 48, judge: 43, total: 151 };
 

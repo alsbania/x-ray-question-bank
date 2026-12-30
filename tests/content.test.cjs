@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const E = require('../assets/js/engine.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bank.json'), 'utf8'));
@@ -18,7 +19,6 @@ function loadCompiled() {
 }
 
 const data = loadCompiled();
-const ALLOWED_TAGS = ['概念混淆', '参数记忆', '结构辨析', '原理理解', '审题偏差', '应用场景'];
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
 test('compiled bank has the expected shape and counts', () => {
@@ -92,7 +92,7 @@ test('every option has its own editorial note and a valid error tag', () => {
   for (const question of data.questions) {
     const notes = question.notes;
     assert.ok(notes, question.id);
-    assert.ok(ALLOWED_TAGS.includes(notes.errorTag), `${question.id}: ${notes.errorTag}`);
+    assert.ok(E.ERROR_TAGS.includes(notes.errorTag), `${question.id}: ${notes.errorTag}`);
     assert.equal(typeof notes.keyPoint, 'string', question.id);
     assert.ok(notes.keyPoint.length >= 12, `${question.id}: keyPoint too short`);
     assert.ok(notes.optionNotes && typeof notes.optionNotes === 'object', question.id);
